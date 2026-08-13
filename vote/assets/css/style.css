@@ -1,0 +1,394 @@
+/* =============================================================
+   IT CLUB ELECTION 2026 — stylesheet
+   Palette:  paper #F3F5F8, ink #16233D, teal #1F6F63,
+             gold  #B98B2A, danger #B3452D, line #D8DEE6
+   Type:     "Source Serif 4" (display) / "Inter" (body/UI)
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --paper: #F3F5F8;
+  --card: #FFFFFF;
+  --ink: #16233D;
+  --ink-soft: #4B5768;
+  --teal: #1F6F63;
+  --teal-dark: #164F46;
+  --gold: #B98B2A;
+  --danger: #B3452D;
+  --line: #D8DEE6;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(22,35,61,.06), 0 8px 24px rgba(22,35,61,.06);
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display {
+  font-family: 'Source Serif 4', Georgia, serif;
+  color: var(--ink);
+  margin: 0 0 .4em;
+  letter-spacing: -.01em;
+}
+
+a { color: var(--teal); }
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 18px 64px;
+}
+
+.wrap.narrow { max-width: 460px; }
+.wrap.wide { max-width: 960px; }
+
+/* ---- Top bar / masthead --------------------------------- */
+.masthead {
+  border-bottom: 2px solid var(--ink);
+  padding: 18px 18px 14px;
+  margin-bottom: 28px;
+}
+.masthead .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .72rem;
+  color: var(--teal-dark);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.masthead h1 {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.masthead .who { font-family:'Inter'; font-size:.85rem; color: var(--ink-soft); font-weight:500; }
+.masthead .who a { margin-left: 10px; color: var(--danger); text-decoration:none; font-weight:600; }
+
+/* ---- Cards ------------------------------------------------ */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+/* ---- Login form -------------------------------------------- */
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px 28px;
+  text-align: center;
+}
+.login-card .ballot-mark {
+  width: 46px; height: 46px; margin: 0 auto 14px;
+  border: 2px solid var(--ink); border-radius: 50%;
+  display:flex; align-items:center; justify-content:center;
+  color: var(--teal); font-family:'Source Serif 4'; font-size:1.4rem; font-weight:700;
+}
+.login-card h1 { font-size: 1.25rem; margin-bottom: 2px; }
+.login-card .sub { color: var(--ink-soft); font-size: .85rem; margin-bottom: 22px; }
+
+/* ---- Form elements ------------------------------------------ */
+label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 14px 0 6px;
+  text-align: left;
+}
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 13px;
+  font-size: 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+}
+input:focus, select:focus, textarea:focus, button:focus-visible, a.btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+  border-color: var(--gold);
+}
+
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 22px;
+  font-size: .95rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .05s ease, background .15s ease;
+}
+button:active, .btn:active { transform: translateY(1px); }
+
+.btn-primary, button.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-secondary, button.btn-secondary { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+.btn-secondary:hover { border-color: var(--ink); }
+.btn-danger, button.btn-danger { background: var(--danger); color: #fff; }
+.btn-block { width: 100%; margin-top: 18px; }
+
+.error-box {
+  background: #FBEAE4;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: .88rem;
+  margin-bottom: 14px;
+  text-align: left;
+}
+.success-box {
+  background: #E6F1EC;
+  border: 1px solid var(--teal);
+  color: var(--teal-dark);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: .88rem;
+  margin-bottom: 14px;
+}
+
+/* ---- Voting: step progress ------------------------------- */
+.steps {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+.steps .dot {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.steps .dot.filled { background: var(--teal); }
+
+/* ---- Position block + candidate cards --------------------- */
+.position-block { margin-bottom: 26px; }
+.position-block .pos-eyebrow {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.position-block h2 { font-size: 1.2rem; margin-bottom: 12px; }
+
+.candidate-option {
+  display: block;
+  position: relative;
+  margin-bottom: 10px;
+}
+.candidate-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+}
+.candidate-option .tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 16px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 1.02rem;
+  font-weight: 600;
+  min-height: 52px;
+}
+.candidate-option .candidate-photo {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.candidate-option .ring {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--ink-soft);
+  flex: none;
+  position: relative;
+}
+.candidate-option input:checked + .tile {
+  border-color: var(--teal);
+  background: #F0F7F4;
+}
+.candidate-option input:checked + .tile .ring {
+  border-color: var(--teal);
+  background: var(--teal);
+}
+.candidate-option input:checked + .tile .ring::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #fff;
+}
+.candidate-option input:focus-visible + .tile {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---- Review / confirm modal -------------------------------- */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(22,35,61,.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #fff;
+  border-radius: 14px;
+  max-width: 460px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px;
+  box-shadow: 0 20px 60px rgba(22,35,61,.3);
+}
+.modal h2 { font-size: 1.2rem; }
+.review-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: .92rem;
+}
+.review-row .rlabel { color: var(--ink-soft); font-weight: 600; }
+.review-row .rval { font-weight: 700; text-align: right; }
+.modal .warn {
+  font-size: .82rem;
+  color: var(--ink-soft);
+  margin: 16px 0;
+  line-height: 1.5;
+}
+.modal-actions { display: flex; gap: 10px; margin-top: 6px; }
+.modal-actions button { flex: 1; }
+
+/* ---- Success page -------------------------------------------- */
+.success-shell { text-align: center; padding: 40px 20px; }
+.success-shell .check {
+  width: 64px; height: 64px; margin: 0 auto 18px;
+  border-radius: 50%; background: var(--teal);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+}
+
+/* ---- Admin dashboard stat grid -------------------------------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  text-align: center;
+}
+.stat-card .num {
+  font-family: 'Source Serif 4';
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+.stat-card .lbl {
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink-soft);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.quick-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+}
+th, td {
+  text-align: left;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--line);
+}
+th { color: var(--ink-soft); font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .74rem;
+  font-weight: 700;
+}
+.badge-voted { background: #E6F1EC; color: var(--teal-dark); }
+.badge-not-voted { background: #F3E8DC; color: var(--gold); }
+.badge-inactive { background: #F1F1F1; color: #888; }
+
+.result-block { margin-bottom: 30px; }
+.bar-row { margin-bottom: 10px; }
+.bar-row .bar-label {
+  display: flex; justify-content: space-between;
+  font-size: .88rem; margin-bottom: 4px; font-weight: 600;
+}
+.bar-track { background: var(--line); border-radius: 6px; height: 10px; overflow: hidden; }
+.bar-fill { background: var(--teal); height: 100%; border-radius: 6px; }
+
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; align-items: center; justify-content: space-between; }
+.toolbar form { display: inline; }
+
+.small { font-size: .82rem; color: var(--ink-soft); }
+.mt-0 { margin-top: 0; }
+
+@media (max-width: 620px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .masthead h1 { font-size: 1.2rem; }
+}

@@ -1,0 +1,11 @@
+{
+    "name": "it-club/voting-system",
+    "description": "IT Club Election 2026 — Phase 1 voting system (vanilla PHP + MySQL, no framework).",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*"
+    },
+    "license": "MIT"
+}
